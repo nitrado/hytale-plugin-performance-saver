@@ -70,7 +70,7 @@ public class PerformanceSaverPlugin extends JavaPlugin {
             if (this.config.getViewRadiusConfig().isEnabled()) {
                 this.tpsMonitor.start();
                 this.gcMonitor.start();
-                this.viewRadiusTask = HytaleServer.SCHEDULED_EXECUTOR.scheduleAtFixedRate(this::adjustViewRadius,
+                this.viewRadiusTask = Schedulers.get().scheduleAtFixedRate(this::adjustViewRadius,
                         this.config.getViewRadiusConfig().getInitialDelay().getSeconds(), // Initial delay
                         this.config.getViewRadiusConfig().getCheckInterval().getSeconds(), // Interval
                         TimeUnit.SECONDS
@@ -78,7 +78,7 @@ public class PerformanceSaverPlugin extends JavaPlugin {
             }
 
             if (this.config.getChunkGarbageCollectorConfig().isEnabled()) {
-                this.chunkTask = HytaleServer.SCHEDULED_EXECUTOR.scheduleAtFixedRate(this::checkChunks,
+                this.chunkTask = Schedulers.get().scheduleAtFixedRate(this::checkChunks,
                         this.config.getChunkGarbageCollectorConfig().getInitialDelay().getSeconds(), // Initial delay
                         this.config.getChunkGarbageCollectorConfig().getCheckInterval().getSeconds(), // Interval
                         TimeUnit.SECONDS
@@ -86,7 +86,7 @@ public class PerformanceSaverPlugin extends JavaPlugin {
             }
 
             if (this.config.getTpsAdjusterConfig().isEnabled()) {
-                this.tpsTask = HytaleServer.SCHEDULED_EXECUTOR.scheduleAtFixedRate(this::checkTps,
+                this.tpsTask = Schedulers.get().scheduleAtFixedRate(this::checkTps,
                         this.config.getTpsAdjusterConfig().getInitialDelay().getSeconds(),
                         this.config.getTpsAdjusterConfig().getCheckInterval().getSeconds(),
                         TimeUnit.SECONDS
